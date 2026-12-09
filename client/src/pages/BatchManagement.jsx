@@ -247,7 +247,7 @@ export default function BatchManagement() {
       searchValue={searchTerm}
       onSearchChange={setSearchTerm}
       searchPlaceholder="Search by Batch ID, category, status..."
-      actions={
+      headerActions={
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleSyncBatches}
@@ -348,6 +348,14 @@ export default function BatchManagement() {
                 ))}
               </select>
             </div>
+
+            <button
+              onClick={openAddModal}
+              className="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer"
+            >
+              <Plus size={15} />
+              Add Batch
+            </button>
           </div>
         </div>
       </SurfaceCard>

@@ -878,6 +878,7 @@ export default function StudentList() {
           student={selectedStudent} 
           editMode={editMode}
           students={students}
+          batches={batches}
         />
       )}
       
@@ -919,7 +920,7 @@ export default function StudentList() {
   );
 }
 
-function StudentFormModal({ onClose, onRefresh, student, editMode, students }) {
+function StudentFormModal({ onClose, onRefresh, student, editMode, students, batches = [] }) {
   const existingDegreeOptions = [...new Set((students || []).map(s => String(s.degree || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
   const defaultDegreeOptions = ['B.Tech', 'M.Tech', 'BCA', 'MCA', 'B.Sc', 'M.Sc', 'B.Com', 'M.Com', 'BBA', 'MBA'];
   const degreeOptions = existingDegreeOptions.length > 0 ? existingDegreeOptions : defaultDegreeOptions;

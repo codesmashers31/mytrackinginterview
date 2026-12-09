@@ -804,6 +804,7 @@ export default function FrontendStudentList() {
           onRefresh={fetchStudents} 
           student={selectedStudent} 
           editMode={editMode}
+          batches={batches}
         />
       )}
       
@@ -834,7 +835,7 @@ export default function FrontendStudentList() {
   );
 }
 
-function FrontendStudentFormModal({ onClose, onRefresh, student, editMode }) {
+function FrontendStudentFormModal({ onClose, onRefresh, student, editMode, batches = [] }) {
   const defaultDegreeOptions = ['B.Tech', 'M.Tech', 'BCA', 'MCA', 'B.Sc', 'M.Sc', 'B.Com', 'M.Com', 'BBA', 'MBA'];
   const studentDegree = student?.degree ? String(student.degree).trim() : '';
   const isCustomDegree = studentDegree && !defaultDegreeOptions.includes(studentDegree);

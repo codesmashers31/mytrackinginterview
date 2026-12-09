@@ -308,11 +308,15 @@ export default function StudentList() {
     e.target.value = null;
   };
 
-  const availableBatches = [...new Set(
-    students
+  const availableBatches = [...new Set([
+    ...batches
+      .filter(b => b.category !== 'Frontend')
+      .map(b => String(b.batchId || '').trim())
+      .filter(Boolean),
+    ...students
       .flatMap(student => String(student.batch || '').split(',').map(b => b.trim()))
       .filter(Boolean)
-  )]
+  ])]
     .filter(batch => !/frontend/i.test(batch))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
 

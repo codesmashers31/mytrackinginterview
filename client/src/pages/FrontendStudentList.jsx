@@ -109,11 +109,17 @@ export default function FrontendStudentList() {
   }, [statusFilter]);
 
   const uniqueBatches = useMemo(() => {
-    const batches = students
-      .flatMap(s => String(s.batch || '').split(',').map(b => b.trim()))
-      .filter(Boolean);
-    return ['All', ...new Set(batches)].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  }, [students]);
+    const batchNames = [
+      ...batches
+        .filter(b => b.category === 'Frontend')
+        .map(b => String(b.batchId || '').trim())
+        .filter(Boolean),
+      ...students
+        .flatMap(s => String(s.batch || '').split(',').map(b => b.trim()))
+        .filter(Boolean),
+    ];
+    return ['All', ...new Set(batchNames)].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  }, [students, batches]);
 
   const uniqueYears = useMemo(() => {
     const years = students

@@ -16,6 +16,7 @@ export default function FrontendStudentList() {
   const navigate = useNavigate();
   const [students, setStudents] = useState([]);
   const [teams, setTeams] = useState([]);
+  const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const searchTimerRef = useRef(null);
@@ -86,8 +87,21 @@ export default function FrontendStudentList() {
     }
   };
 
+  const fetchBatches = async () => {
+    try {
+      const res = await fetch(buildApiUrl('/batches'), { headers: authHeaders() });
+      if (res.ok) {
+        const data = await res.json();
+        setBatches(Array.isArray(data) ? data : []);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     fetchTeams();
+    fetchBatches();
   }, []);
 
   useEffect(() => {
@@ -988,18 +1002,16 @@ function FrontendStudentFormModal({ onClose, onRefresh, student, editMode }) {
                   className="crm-input font-medium text-slate-700"
                >
                   <option value="">-- Select Batch --</option>
-                  <option value="Batch 1">Batch 1</option>
-                  <option value="Batch 2">Batch 2</option>
-                  <option value="Batch 3">Batch 3</option>
-                  <option value="Batch 4">Batch 4</option>
-                  <option value="Batch 5">Batch 5</option>
-                  <option value="Batch 6">Batch 6</option>
-                  <option value="Batch 7">Batch 7</option>
-                  <option value="Batch 8">Batch 8</option>
-                  <option value="Batch 9">Batch 9</option>
-                  <option value="Frontend Batch 1">Frontend Batch 1</option>
-                  <option value="Frontend Batch 2">Frontend Batch 2</option>
-                  <option value="Frontend Batch 3">Frontend Batch 3</option>
+                  {batches
+                    .filter(b => b.status === 'Active' || b.batchId === formData.batch)
+                    .map(b => (
+                      <option key={b._id || b.batchId} value={b.batchId}>
+                        {b.batchId} ({b.category})
+                      </option>
+                    ))}
+                  {formData.batch && !batches.some(b => b.batchId === formData.batch) && (
+                    <option value={formData.batch}>{formData.batch}</option>
+                  )}
                </select>
              </div>
             <div>

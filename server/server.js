@@ -26,6 +26,7 @@ import aiRoutes from './routes/aiRoutes.js';
 import timetableRoutes from './routes/timetableRoutes.js';
 import aptitudeRoutes from './routes/aptitudeRoutes.js';
 import communicationRoutes from './routes/communicationRoutes.js';
+import batchRoutes, { ensureDefaultAndStudentBatches } from './routes/batchRoutes.js';
 import errorHandler from './middleware/errorHandler.js';
 import { runStudentMigration, runTeamMigration } from './utils/migration.js';
 import { runDuplicateMergeMigration } from './utils/mergeDuplicateStudents.js';
@@ -89,6 +90,7 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/timetables', timetableRoutes);
 app.use('/api/aptitude', aptitudeRoutes);
 app.use('/api/communication', communicationRoutes);
+app.use('/api/batches', batchRoutes);
 app.use(errorHandler);
 
 // Database Connection
@@ -112,6 +114,11 @@ mongoose.connect(process.env.MONGODB_URI)
         await ensureAllStudentAccounts();
       } catch (syncErr) {
         console.error('Failed to sync student accounts:', syncErr);
+      }
+      try {
+        await ensureDefaultAndStudentBatches();
+      } catch (batchErr) {
+        console.error('Failed to sync batches:', batchErr);
       }
     }, 1500);
 

@@ -20,7 +20,8 @@ import {
   Trophy,
   Cpu,
   Brain,
-  MessageSquare
+  MessageSquare,
+  Layers
 } from 'lucide-react';
 import { logout, authHeaders } from '../utils/auth';
 import { buildApiUrl } from '../utils/api';
@@ -70,6 +71,7 @@ const buildNavigationGroups = (role, studentType, onLogout) => {
           { to: '/admin/ai-mentorship', label: 'AI Mentorship', icon: Cpu },
           { to: '/students', label: 'Regular Students', icon: Users },
           { to: '/admin/frontend-students', label: 'Frontend Students', icon: Users },
+          { to: '/admin/batches', label: 'Batches', icon: Layers },
           { to: '/spl-registrations', label: 'SPL Class Students', icon: Users },
           { to: '/coordinator/eligibility', label: 'Eligibility', icon: CheckCircle2 },
           { to: '/admin/coordinators', label: 'Coordinators', icon: Users },
@@ -120,6 +122,7 @@ const buildNavigationGroups = (role, studentType, onLogout) => {
         { to: '/admin/ai-mentorship', label: 'AI Mentorship', icon: Cpu },
         { to: '/students', label: 'Regular Students', icon: Users },
         { to: '/admin/frontend-students', label: 'Frontend Students', icon: Users },
+        { to: '/admin/batches', label: 'Batches', icon: Layers },
         { to: '/spl-registrations', label: 'SPL Class Students', icon: Users },
         { to: '/placement/eligibility', label: 'Placement Eligibility', icon: CheckCircle2 },
         { to: '/attendance', label: 'Attendance & Leaves', icon: Calendar },

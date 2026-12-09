@@ -35,6 +35,7 @@ export default function TeamManagement() {
   const [challenges, setChallenges] = useState([]);
   const [leaderboard, setLeaderboard] = useState([]);
   const [teamPerformances, setTeamPerformances] = useState([]);
+  const [frontendBatches, setFrontendBatches] = useState(['Frontend Batch 1', 'Frontend Batch 2', 'Frontend Batch 3']);
 
   // Create/Edit Team state
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -79,13 +80,20 @@ export default function TeamManagement() {
     setLoading(true);
     try {
       const leadUrl = buildApiUrl(`/teams/leaderboard?track=${filterLeaderboardTrack}&batch=${filterLeaderboardBatch}`);
-      const [teamsRes, chalRes, leadRes, frontRes, perfRes] = await Promise.all([
+      const [teamsRes, chalRes, leadRes, frontRes, perfRes, batchRes] = await Promise.all([
         fetch(buildApiUrl('/teams'), { headers: authHeaders() }),
         fetch(buildApiUrl('/teams/tasks'), { headers: authHeaders() }),
         fetch(leadUrl, { headers: authHeaders() }),
         fetch(buildApiUrl('/students?all=true'), { headers: authHeaders() }),
-        fetch(buildApiUrl('/teams/performances'), { headers: authHeaders() })
+        fetch(buildApiUrl('/teams/performances'), { headers: authHeaders() }),
+        fetch(buildApiUrl('/batches?category=Frontend'), { headers: authHeaders() })
       ]);
+      if (batchRes.ok) {
+        const batchData = await batchRes.json();
+        if (Array.isArray(batchData) && batchData.length > 0) {
+          setFrontendBatches(batchData.map(b => b.batchId));
+        }
+      }
 
       let teamsData = [];
       if (teamsRes.ok) teamsData = await teamsRes.json();
@@ -511,9 +519,9 @@ export default function TeamManagement() {
                     <option value="All">All Tracks</option>
                     <option value="Regular">Regular</option>
                     <option value="SPL">SPL</option>
-                    <option value="Frontend Batch 1">Frontend Batch 1</option>
-                    <option value="Frontend Batch 2">Frontend Batch 2</option>
-                    <option value="Frontend Batch 3">Frontend Batch 3</option>
+                    {frontendBatches.map(fb => (
+                      <option key={fb} value={fb}>{fb}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -687,9 +695,9 @@ export default function TeamManagement() {
                       >
                         <option value="Regular">Regular</option>
                         <option value="SPL">SPL</option>
-                        <option value="Frontend Batch 1">Frontend Batch 1</option>
-                        <option value="Frontend Batch 2">Frontend Batch 2</option>
-                        <option value="Frontend Batch 3">Frontend Batch 3</option>
+                        {frontendBatches.map(fb => (
+                          <option key={fb} value={fb}>{fb}</option>
+                        ))}
                       </select>
                     </div>
 
@@ -1275,9 +1283,9 @@ export default function TeamManagement() {
                 <option value="All">All Tracks</option>
                 <option value="Regular">Regular</option>
                 <option value="SPL">SPL</option>
-                <option value="Frontend Batch 1">Frontend Batch 1</option>
-                <option value="Frontend Batch 2">Frontend Batch 2</option>
-                <option value="Frontend Batch 3">Frontend Batch 3</option>
+                {frontendBatches.map(fb => (
+                  <option key={fb} value={fb}>{fb}</option>
+                ))}
               </select>
             </div>
 

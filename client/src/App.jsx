@@ -56,6 +56,7 @@ const ResumeBuilder = lazyWithRetry(() => import('./pages/ResumeBuilder'));
 const TeamManagement = lazyWithRetry(() => import('./pages/TeamManagement'));
 const StudentTeams = lazyWithRetry(() => import('./pages/StudentTeams'));
 const FrontendStudentList = lazyWithRetry(() => import('./pages/FrontendStudentList'));
+const BatchManagement = lazyWithRetry(() => import('./pages/BatchManagement'));
 const SplRegistrations = lazyWithRetry(() => import('./pages/SplRegistrations'));
 const StudentAiMentorship = lazyWithRetry(() => import('./pages/StudentAiMentorship'));
 const AdminAiMentorship = lazyWithRetry(() => import('./pages/AdminAiMentorship'));
@@ -96,6 +97,7 @@ function App() {
         <Route path="/dashboard" element={<RoleRoute roles={[ 'admin' ]}><Dashboard /></RoleRoute>} />
         <Route path="/students" element={<RoleRoute roles={[ 'admin', 'coordinator' ]}><StudentList /></RoleRoute>} />
         <Route path="/admin/frontend-students" element={<RoleRoute roles={[ 'admin', 'coordinator' ]}><FrontendStudentList /></RoleRoute>} />
+        <Route path="/admin/batches" element={<RoleRoute roles={[ 'admin', 'coordinator' ]}><BatchManagement /></RoleRoute>} />
         <Route path="/eligibility" element={<RoleRoute roles={[ 'admin' ]}><EligibilityPage /></RoleRoute>} />
         <Route path="/admin/placements" element={<RoleRoute roles={[ 'admin' ]}><PlacementManagement /></RoleRoute>} />
         <Route path="/admin/coordinators" element={<RoleRoute roles={[ 'admin', 'coordinator' ]}><CoordinatorManagement /></RoleRoute>} />
